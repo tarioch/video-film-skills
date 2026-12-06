@@ -1,0 +1,14 @@
+{
+  "name": "video-film-skills",
+  "description": "Claude skills for making a family film from phone clips with DaVinci Resolve and ffmpeg.",
+  "owner": {
+    "name": "Patrick Ruckstuhl"
+  },
+  "plugins": [
+    {
+      "name": "video-film",
+      "source": "./",
+      "description": "Plan, upscale, sound, colour, edit in DaVinci Resolve and deliver a family film from phone clips."
+    }
+  ]
+}

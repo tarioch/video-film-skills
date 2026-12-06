@@ -1,0 +1,16 @@
+{
+  "name": "video-film",
+  "displayName": "Video Film",
+  "description": "Make a family or holiday film from phone clips with DaVinci Resolve: plan cuts, titles and zooms (film-plan), upscale zoomed cuts with Real-ESRGAN (film-upscale), level clip sound and build a ducking music bed (film-sound), even out colour (film-color), edit in Resolve (resolve-edit) and deliver a TV-ready MP4 (film-deliver).",
+  "version": "0.1.0",
+  "author": {
+    "name": "Patrick Ruckstuhl"
+  },
+  "homepage": "https://github.com/tarioch/video-film-skills",
+  "documentationUrl": "https://github.com/tarioch/video-film-skills#readme",
+  "supportUrl": "https://github.com/tarioch/video-film-skills/issues",
+  "privacyPolicyUrl": "https://github.com/tarioch/video-film-skills#privacy",
+  "repository": "https://github.com/tarioch/video-film-skills",
+  "license": "MIT",
+  "keywords": ["video", "davinci-resolve", "ffmpeg", "editing", "real-esrgan", "family-film"]
+}

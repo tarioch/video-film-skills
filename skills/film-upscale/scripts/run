@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Runs one of the scripts next to this file and nothing else, so a skill can pre-approve exactly this command.
+#   run <script.py> [args...]
+# With uv on the PATH the script runs with `uv run --script`, which provides the dependencies the script lists in
+# its inline metadata (PEP 723) from uv's cache. Without uv it runs with python3 (or python), which then needs
+# those dependencies installed.
+set -euo pipefail
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+script="${1:-}"
+[ -z "$script" ] && { echo "usage: run <script.py> [args...]" >&2; exit 2; }
+shift
+case "$script" in */* | *\*) echo "run: give the name of a script in $here, not a path" >&2; exit 2 ;; esac
+[ ! -f "$here/$script" ] && { echo "run: there is no $script in $here" >&2; exit 2; }
+if [ -z "${FILM_SKILLS_NO_UV:-}" ] && command -v uv >/dev/null; then
+  exec uv run --quiet --script "$here/$script" "$@"
+fi
+for candidate in python3 python; do
+  if command -v "$candidate" >/dev/null && "$candidate" -c "" 2>/dev/null; then
+    exec "$candidate" "$here/$script" "$@"
+  fi
+done
+echo "run: neither uv nor Python 3 found (install uv: https://docs.astral.sh/uv/)" >&2
+exit 2
